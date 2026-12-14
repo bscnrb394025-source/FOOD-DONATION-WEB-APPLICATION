@@ -1,0 +1,9 @@
+Route::middleware('auth')->group(function () {
+
+    Route::get('/matches/{match}/messages', [\App\Http\Controllers\MessageController::class, 'index'])
+        ->name('messages.index');
+
+    Route::post('/matches/{match}/messages', [\App\Http\Controllers\MessageController::class, 'store'])
+        ->name('messages.store');
+
+});

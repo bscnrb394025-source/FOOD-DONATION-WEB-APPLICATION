@@ -1,0 +1,63 @@
+erDiagram
+    USERS ||--o| DONORS : has
+    USERS ||--o| RECIPIENTS : has
+    USERS ||--o{ NOTIFICATIONS : receives
+    DONORS ||--o{ DONATIONS : posts
+    RECIPIENTS ||--o{ REQUESTS : makes
+    DONATIONS ||--o{ REQUESTS : receives
+    DONATIONS ||--o| MATCHES : matched
+    REQUESTS ||--o| MATCHES : resolved_by
+
+    USERS {
+      bigint user_id PK
+      string name
+      string email
+      string password
+      string role
+      string phone
+      string location
+    }
+    DONORS {
+      bigint donor_id PK
+      bigint user_id FK
+      string donor_type
+    }
+    RECIPIENTS {
+      bigint recipient_id PK
+      bigint user_id FK
+      string organisation_name
+      string need_category
+    }
+    DONATIONS {
+      bigint donation_id PK
+      bigint donor_id FK
+      string food_type
+      int quantity
+      string unit
+      date expiry_date
+      string location
+      string status
+    }
+    REQUESTS {
+      bigint request_id PK
+      bigint recipient_id FK
+      bigint donation_id FK
+      int quantity_needed
+      string urgency_level
+      string status
+    }
+    MATCHES {
+      bigint match_id PK
+      bigint donation_id FK
+      bigint request_id FK
+      datetime match_date
+      string delivery_status
+      datetime confirmation_date
+    }
+    NOTIFICATIONS {
+      bigint notification_id PK
+      bigint user_id FK
+      string message
+      datetime date_sent
+      boolean read_status
+    }
